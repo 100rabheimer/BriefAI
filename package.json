@@ -1,0 +1,20 @@
+{
+  "name": "ai-document-summarizer",
+  "version": "1.1.0",
+  "private": true,
+  "description": "AI Document Summarizer & Q&A Studio powered by Groq, Gemini, React (Vite), and Node.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm install --no-audit --no-fund && npm install --prefix server --no-audit --no-fund && npm install --prefix client --no-audit --no-fund",
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,40 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and tool caches
+node_modules/
+**/node_modules/
+venv/
+.venv/
+**/venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+
+# Build output and coverage
+dist/
+build/
+coverage/
+client/dist/
+
+# Uploaded files, local databases, and vector indexes
+uploads/
+**/uploads/
+server/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.index
+*.faiss
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
