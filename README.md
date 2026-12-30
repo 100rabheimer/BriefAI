@@ -24,7 +24,26 @@
   <img src="https://img.shields.io/badge/Render-000000?style=flat-square&logo=render&logoColor=white" alt="Render">
 </p>
 
-> The demo runs on a free server. The first visit after a quiet period can take about a minute, and saved data may reset.
+<p align="center">
+  <strong>Live on Render:</strong> <a href="https://briefai-nk97.onrender.com">https://briefai-nk97.onrender.com</a>
+</p>
+
+<p align="center">
+  <a href="#why-briefai">Why BriefAI</a> ·
+  <a href="#what-you-can-do">Features</a> ·
+  <a href="#how-it-works">Architecture</a> ·
+  <a href="#quick-start">Quick start</a>
+</p>
+
+---
+
+## Why BriefAI
+
+Long notes, reports and chapters take time to read, and reading alone does not show whether you understood them. BriefAI takes you through three steps:
+
+| 1. Upload | 2. Understand | 3. Prove it |
+| :---: | :---: | :---: |
+| Add a file or paste text | Read a summary and ask questions | Explain it back and see what you missed |
 
 <!-- After adding the images to docs/screenshots, remove the comment markers around this block.
 ## Preview
@@ -113,9 +132,9 @@ docs/               Logo and screenshots
 render.yaml         Render service configuration
 ```
 
-## Limitations and next steps
+---
 
-- AI results need a working provider key. The local fallback is extractive and can miss context.
-- The database is SQLite, so data is lost on restart without persistent storage. A move to Postgres is planned.
-- Dense embeddings need Gemini; otherwise retrieval uses term matching.
-- Add automated tests and screenshots.
+<p align="center">
+  Built by <a href="https://github.com/100rabheimer">Saurabh</a><br>
+  If BriefAI helps you, give the repository a star.
+</p>
