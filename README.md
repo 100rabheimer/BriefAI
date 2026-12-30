@@ -45,16 +45,13 @@ Long notes, reports and chapters take time to read, and reading alone does not s
 | :---: | :---: | :---: |
 | Add a file or paste text | Read a summary and ask questions | Explain it back and see what you missed |
 
+<!-- After adding the images to docs/screenshots, remove the comment markers around this block.
 ## Preview
 
-<p align="center">
-  <img src="C:\Users\shaur\Downloads\1798672128081_image.png" alt="A document next to its executive summary" width="100%">
-</p>
-
-| Sign in | Workspace |
-| :---: | :---: |
-| <img src="C:\Users\shaur\Downloads\1798672128081_image.png" alt="Sign-in page"> | <img src="C:\Users\shaur\Downloads\1798672128081_image.png" alt="Empty workspace with upload area"> |
-
+| Workspace | Summary | Ask the document |
+| --- | --- | --- |
+| ![Workspace](docs/screenshots/workspace.png) | ![Summary](docs/screenshots/summary.png) | ![Questions and answers](docs/screenshots/ask.png) |
+-->
 
 ## What you can do
 
@@ -141,3 +138,4 @@ render.yaml         Render service configuration
   Built by <a href="https://github.com/100rabheimer">Saurabh</a><br>
   If BriefAI helps you, give the repository a star.
 </p>
+
