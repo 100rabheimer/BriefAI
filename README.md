@@ -1,13 +1,17 @@
 <p align="center">
   <img src="docs/briefai-logo.svg" alt="BriefAI logo" width="360">
 </p>
+
 <h3 align="center">Upload any document. Understand it.</h3>
+
 <p align="center">
   Summaries, answers from your own files, and teach-back feedback to check what you learned.
 </p>
+
 <p align="center">
   <a href="https://briefai-nk97.onrender.com"><img src="https://img.shields.io/badge/Live_demo-Open_BriefAI-1D4F91?style=for-the-badge" alt="Open the live demo"></a>
 </p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19">
   <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite">
@@ -19,23 +23,31 @@
   <img src="https://img.shields.io/badge/Groq-F55036?style=flat-square" alt="Groq">
   <img src="https://img.shields.io/badge/Render-000000?style=flat-square&logo=render&logoColor=white" alt="Render">
 </p>
+
 > The demo runs on a free server. The first visit after a quiet period can take about a minute, and saved data may reset.
+
 <!-- After adding the images to docs/screenshots, remove the comment markers around this block.
 ## Preview
 
 | Workspace | Summary | Ask the document |
 | --- | --- | --- |
 | ![Workspace](docs/screenshots/workspace.png) | ![Summary](docs/screenshots/summary.png) | ![Questions and answers](docs/screenshots/ask.png) |
-What you can do
-Feature	Details
-Add documents	Upload PDF, DOCX, TXT or Markdown, or paste text
-Summarize	Executive, bullet point or detailed, in short, medium or long
-Ask questions	About the current document or your saved documents
-Teach back	Explain a topic in your words, get feedback and track weak topics
-Keep history	Save, browse and delete documents and summaries in your account
-Export	PDF, Markdown or plain text
-Fallback mode	Local extractive summaries and keyword search without an AI provider
-How it works
+-->
+
+## What you can do
+
+| Feature | Details |
+| --- | --- |
+| **Add documents** | Upload PDF, DOCX, TXT or Markdown, or paste text |
+| **Summarize** | Executive, bullet point or detailed, in short, medium or long |
+| **Ask questions** | About the current document or your saved documents |
+| **Teach back** | Explain a topic in your words, get feedback and track weak topics |
+| **Keep history** | Save, browse and delete documents and summaries in your account |
+| **Export** | PDF, Markdown or plain text |
+| **Fallback mode** | Local extractive summaries and keyword search without an AI provider |
+
+## How it works
+
 ```mermaid
 flowchart LR
     U[Upload or paste] --> E[Text extraction]
@@ -48,9 +60,13 @@ flowchart LR
     L --> UI[Result in the app]
     S --> UI
 ```
+
 Gemini can create dense text embeddings. Without them, retrieval uses local sparse term vectors.
-Quick start
+
+## Quick start
+
 You need Node.js 22 or newer. These commands are for PowerShell:
+
 ```powershell
 git clone https://github.com/100rabheimer/BriefAI.git
 cd BriefAI
@@ -59,26 +75,35 @@ Copy-Item .env.example .env
 # Add GROQ_API_KEY or GEMINI_API_KEY to .env
 npm run dev
 ```
+
 Open `http://localhost:5173`. The API runs at `http://localhost:5000`.
+
 To build and run the production app:
+
 ```powershell
 npm run build
 npm start
 ```
+
 <details>
 <summary><strong>Environment variables</strong></summary>
-Variable	Purpose
-`AI_PROVIDER`	`auto` (default), `groq`, `gemini` or `extractive`
-`GROQ_API_KEY`, `GEMINI_API_KEY`	At least one is needed for AI summaries and answers
-`GROQ_MODEL`, `GEMINI_MODEL`	Optional model names
-`PORT`, `CLIENT_ORIGIN`	Server port and allowed frontend origin
-`AUTH_SECRET` or `JWT_SECRET`, `JWT_REFRESH_SECRET`	Use long random values when deployed
-`DEMO_PASSWORD`	Optional; enables the `demo@briefai.app` account
-`DB_PATH`	SQLite file path, default `server/data/briefai.db`
-`REDIS_URL`	Optional Redis cache
-`RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MIN`, `AUTH_RATE_LIMIT_MAX`	Request limits
+
+| Variable | Purpose |
+| --- | --- |
+| `AI_PROVIDER` | `auto` (default), `groq`, `gemini` or `extractive` |
+| `GROQ_API_KEY`, `GEMINI_API_KEY` | At least one is needed for AI summaries and answers |
+| `GROQ_MODEL`, `GEMINI_MODEL` | Optional model names |
+| `PORT`, `CLIENT_ORIGIN` | Server port and allowed frontend origin |
+| `AUTH_SECRET` or `JWT_SECRET`, `JWT_REFRESH_SECRET` | Use long random values when deployed |
+| `DEMO_PASSWORD` | Optional; enables the `demo@briefai.app` account |
+| `DB_PATH` | SQLite file path, default `server/data/briefai.db` |
+| `REDIS_URL` | Optional Redis cache |
+| `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MIN`, `AUTH_RATE_LIMIT_MAX` | Request limits |
+
 </details>
-Project layout
+
+## Project layout
+
 ```text
 client/             React interface and Vite configuration
   src/components/   Upload, summary, chat, account and study panels
@@ -87,8 +112,10 @@ docs/               Logo and screenshots
 .env.example        Placeholder environment configuration
 render.yaml         Render service configuration
 ```
-Limitations and next steps
-AI results need a working provider key. The local fallback is extractive and can miss context.
-The database is SQLite, so data is lost on restart without persistent storage. A move to Postgres is planned.
-Dense embeddings need Gemini; otherwise retrieval uses term matching.
-Add automated tests and screenshots.
+
+## Limitations and next steps
+
+- AI results need a working provider key. The local fallback is extractive and can miss context.
+- The database is SQLite, so data is lost on restart without persistent storage. A move to Postgres is planned.
+- Dense embeddings need Gemini; otherwise retrieval uses term matching.
+- Add automated tests and screenshots.
