@@ -45,13 +45,16 @@ Long notes, reports and chapters take time to read, and reading alone does not s
 | :---: | :---: | :---: |
 | Add a file or paste text | Read a summary and ask questions | Explain it back and see what you missed |
 
-<!-- After adding the images to docs/screenshots, remove the comment markers around this block.
 ## Preview
 
-| Workspace | Summary | Ask the document |
-| --- | --- | --- |
-| ![Workspace](docs/screenshots/workspace.png) | ![Summary](docs/screenshots/summary.png) | ![Questions and answers](docs/screenshots/ask.png) |
--->
+<p align="center">
+  <img src="docs/screenshots/summary.png" alt="A document next to its executive summary" width="100%">
+</p>
+
+| Sign in | Workspace |
+| :---: | :---: |
+| <img src="docs/screenshots/signin.png" alt="Sign-in page"> | <img src="docs/screenshots/workspace.png" alt="Empty workspace with upload area"> |
+
 
 ## What you can do
 
