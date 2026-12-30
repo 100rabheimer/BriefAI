@@ -1,29 +1,41 @@
 <p align="center">
   <img src="docs/briefai-logo.svg" alt="BriefAI logo" width="360">
 </p>
+<h3 align="center">Upload any document. Understand it.</h3>
+<p align="center">
+  Summaries, answers from your own files, and teach-back feedback to check what you learned.
+</p>
+<p align="center">
+  <a href="https://briefai-nk97.onrender.com"><img src="https://img.shields.io/badge/Live_demo-Open_BriefAI-1D4F91?style=for-the-badge" alt="Open the live demo"></a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Google_Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini">
+  <img src="https://img.shields.io/badge/Groq-F55036?style=flat-square" alt="Groq">
+  <img src="https://img.shields.io/badge/Render-000000?style=flat-square&logo=render&logoColor=white" alt="Render">
+</p>
+> The demo runs on a free server. The first visit after a quiet period can take about a minute, and saved data may reset.
+<!-- After adding the images to docs/screenshots, remove the comment markers around this block.
+## Preview
 
-# BriefAI
-
-BriefAI turns documents into summaries and answers questions using their contents.
-
-**Live demo:** Not deployed yet. Add the public URL here when one is available.
-
-## Features
-
-- Upload PDF, DOCX, TXT, and Markdown files, or paste text.
-- Create executive, bullet point, or detailed summaries in short, medium, or long lengths.
-- Ask follow-up questions about the current document or saved documents.
-- Save documents and summaries to an account, then browse or delete history.
-- Export summaries as PDF, Markdown, or plain text.
-- Review your understanding with teach-back feedback and track weak topics.
-- Use Groq or Gemini when configured; automatic mode falls back to local extractive summaries and keyword-based retrieval.
-
-## Tech stack
-
-React 19, Vite, Tailwind CSS 4, Node.js, Express, SQLite, Groq, and Google Gemini. Gemini can also create dense text embeddings; retrieval falls back to local sparse term vectors.
-
-## How it works
-
+| Workspace | Summary | Ask the document |
+| --- | --- | --- |
+| ![Workspace](docs/screenshots/workspace.png) | ![Summary](docs/screenshots/summary.png) | ![Questions and answers](docs/screenshots/ask.png) |
+What you can do
+Feature	Details
+Add documents	Upload PDF, DOCX, TXT or Markdown, or paste text
+Summarize	Executive, bullet point or detailed, in short, medium or long
+Ask questions	About the current document or your saved documents
+Teach back	Explain a topic in your words, get feedback and track weak topics
+Keep history	Save, browse and delete documents and summaries in your account
+Export	PDF, Markdown or plain text
+Fallback mode	Local extractive summaries and keyword search without an AI provider
+How it works
 ```mermaid
 flowchart LR
     U[Upload or paste] --> E[Text extraction]
@@ -36,57 +48,47 @@ flowchart LR
     L --> UI[Result in the app]
     S --> UI
 ```
-
-## Local setup
-
-Use Node.js 22 or newer. From the project folder, run these PowerShell commands:
-
+Gemini can create dense text embeddings. Without them, retrieval uses local sparse term vectors.
+Quick start
+You need Node.js 22 or newer. These commands are for PowerShell:
 ```powershell
+git clone https://github.com/100rabheimer/BriefAI.git
+cd BriefAI
 npm run install:all
 Copy-Item .env.example .env
-# Edit .env and add GROQ_API_KEY or GEMINI_API_KEY for AI-provider responses.
+# Add GROQ_API_KEY or GEMINI_API_KEY to .env
 npm run dev
 ```
-
-Open `http://localhost:5173`. The API runs at `http://localhost:5000`. With no provider key, the app uses its local extractive and keyword-based fallbacks.
-
-Environment variables:
-
-- `AI_PROVIDER`: `auto`, `groq`, `gemini`, or `extractive`. Defaults to `auto`.
-- `GROQ_API_KEY` and `GEMINI_API_KEY`: provider credentials. At least one is needed for LLM summaries and answers.
-- `GROQ_MODEL` and `GEMINI_MODEL`: optional model names.
-- `PORT`, `CLIENT_ORIGIN`: server port and allowed frontend origin.
-- `AUTH_SECRET` (or `JWT_SECRET`) and `JWT_REFRESH_SECRET`: set long random values for deployments. A random access secret is generated at startup if omitted.
-- `DEMO_PASSWORD`: optional. When set, enables the `demo@briefai.app` demo account.
-- `DB_PATH`: optional SQLite file path. The default is `server/data/briefai.db`.
-- `REDIS_URL`: optional Redis cache connection.
-- `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MIN`, `AUTH_RATE_LIMIT_MAX`: request limits.
-
-To build and start the production app locally:
-
+Open `http://localhost:5173`. The API runs at `http://localhost:5000`.
+To build and run the production app:
 ```powershell
 npm run build
 npm start
 ```
-
-## Project layout
-
+<details>
+<summary><strong>Environment variables</strong></summary>
+Variable	Purpose
+`AI_PROVIDER`	`auto` (default), `groq`, `gemini` or `extractive`
+`GROQ_API_KEY`, `GEMINI_API_KEY`	At least one is needed for AI summaries and answers
+`GROQ_MODEL`, `GEMINI_MODEL`	Optional model names
+`PORT`, `CLIENT_ORIGIN`	Server port and allowed frontend origin
+`AUTH_SECRET` or `JWT_SECRET`, `JWT_REFRESH_SECRET`	Use long random values when deployed
+`DEMO_PASSWORD`	Optional; enables the `demo@briefai.app` account
+`DB_PATH`	SQLite file path, default `server/data/briefai.db`
+`REDIS_URL`	Optional Redis cache
+`RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MIN`, `AUTH_RATE_LIMIT_MAX`	Request limits
+</details>
+Project layout
 ```text
 client/             React interface and Vite configuration
-  src/components/   Upload, summary, chat, account, and study panels
-server/             Express API, extraction, AI calls, retrieval, and SQLite
-docs/               Logo and space for project screenshots
+  src/components/   Upload, summary, chat, account and study panels
+server/             Express API, extraction, AI calls, retrieval and SQLite
+docs/               Logo and screenshots
 .env.example        Placeholder environment configuration
 render.yaml         Render service configuration
 ```
-
-## Screenshots
-
-Add screenshots of the upload screen, a generated summary, and document Q&A to `docs/screenshots/`. No screenshots are included yet.
-
-## Limitations and next steps
-
-- AI-generated results require a working provider key and provider access. The local fallback is extractive and can miss context.
-- The local database is SQLite; production deployments need persistent disk storage or another durable database to retain data across restarts.
-- Dense embeddings use Gemini; without them, retrieval uses local term matching.
-- Add automated tests and screenshots before calling the project release-ready.
+Limitations and next steps
+AI results need a working provider key. The local fallback is extractive and can miss context.
+The database is SQLite, so data is lost on restart without persistent storage. A move to Postgres is planned.
+Dense embeddings need Gemini; otherwise retrieval uses term matching.
+Add automated tests and screenshots.
