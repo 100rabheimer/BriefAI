@@ -48,12 +48,12 @@ Long notes, reports and chapters take time to read, and reading alone does not s
 ## Preview
 
 <p align="center">
-  <img src="docs/screenshots/summary.png" alt="A document next to its executive summary" width="100%">
+  <img src="C:\Users\shaur\Downloads\1798672128081_image.png" alt="A document next to its executive summary" width="100%">
 </p>
 
 | Sign in | Workspace |
 | :---: | :---: |
-| <img src="docs/screenshots/signin.png" alt="Sign-in page"> | <img src="docs/screenshots/workspace.png" alt="Empty workspace with upload area"> |
+| <img src="C:\Users\shaur\Downloads\1798672128081_image.png" alt="Sign-in page"> | <img src="C:\Users\shaur\Downloads\1798672128081_image.png" alt="Empty workspace with upload area"> |
 
 
 ## What you can do
